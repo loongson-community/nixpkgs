@@ -83,6 +83,11 @@ stdenv.mkDerivation (finalAttrs: {
     sed "s|/usr/share|/run/current-system/sw/share|g" -i ./schemas/* # NOTE: unless this causes a circular dependency, we could link it to cinnamon/share/cinnamon
   '';
 
+  # ERROR: Problem encountered: bubblewrap sandbox is not supported on loongarch64
+  mesonFlags = [
+    (lib.mesonEnable "bubblewrap" (!stdenv.hostPlatform.isLoongArch64))
+  ];
+
   meta = {
     homepage = "https://github.com/linuxmint/cinnamon-desktop";
     description = "Library and data for various Cinnamon modules";
